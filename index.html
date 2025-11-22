@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+</head>
+<body>
+  <button role=button data-play>Play</button>
+  <button role=button data-pause>Pause</button>
+  <button role=button data-loop>Loop</button>
+  <button role=button data-preserve-pitch>Preserve pitch</button>
+  <button role=button data-get-volume>What is the volume?</button>
+  <button role=button data-get-pitch>What is the pitch?</button>
+
+  <br>
+  <input type=range min=0 max=1 value=1 step="0.05" data-volume>
+  <br>
+  <input type=range min="0.25" max=4 value=1 step="0.05" data-pitch>
+<script type="module">
+  import {
+    new$, play, pause, volume, set_volume, loop, set_loop, playback_rate,
+    set_playback_rate, preserves_pitch, set_preserves_pitch,
+  } from "./build/dev/javascript/glor/glor.mjs";
+
+  const audio = new$("/test/goat.mp3");
+  document.querySelector("[data-play]").onclick = () => play(audio);
+
+  document.querySelector("[data-pause]").onclick = () => pause(audio);
+
+  document.querySelector("[data-loop]").onclick = (event) => {
+    const looping = !loop(audio)
+    set_loop(audio, looping);
+    if (looping) {
+      event.target.innerText = "Loop"
+    } else {
+      event.target.innerText = "Stop looping"
+    }
+  }
+
+  document.querySelector("[data-preserve-pitch]").onclick = (event) => {
+    const preserve = !preserves_pitch(audio)
+    set_preserves_pitch(audio, preserve);
+    if (looping) {
+      event.target.innerText = "Preserve pitch"
+    } else {
+      event.target.innerText = "Stop preserve pitch"
+    }
+  }
+
+  document.querySelector("[data-get-volume]").onclick =
+    (event) => event.target.innerText = "volume: " + volume(audio);
+
+  document.querySelector("[data-get-pitch]").onclick =
+    (event) => event.target.innerText = "playback rate: " + playback_rate(audio);
+
+  document.querySelector("[data-volume]").onchange = (event) => {
+    set_volume(audio, event.target.value);
+  };
+
+  document.querySelector("[data-pitch]").onchange = (event) => {
+    set_playback_rate(audio, event.target.value);
+  };
+</script>
+</body>
+</html>
