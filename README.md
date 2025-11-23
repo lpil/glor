@@ -21,5 +21,5 @@ Further documentation can be found at <https://hexdocs.pm/glor>.
 
 ## What does the name mean?
 
-Glór a Gaeilge word meaning voice or sound. It's pronounced
+Glór is a Gaeilge word meaning voice or sound. It's pronounced
 [like this](https://www.focloir.ie/media/ei/sounds_ogg/glo_xr_m.ogg).
